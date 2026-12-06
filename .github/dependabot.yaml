@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: 2026 Kaio Cunha
+# SPDX-License-Identifier: MIT-0
+version: 2
+updates:
+  - package-ecosystem: gomod
+    directories: ["/", "/tools", "/tools/actionlint"]
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 3
+    groups:
+      go-dependencies:
+        patterns: ["*"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 3
+    groups:
+      actions:
+        patterns: ["*"]
+  - package-ecosystem: docker
+    directories: ["/", "/tools"]
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 3
+    groups:
+      container-images:
+        patterns: ["*"]
