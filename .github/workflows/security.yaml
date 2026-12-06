@@ -63,7 +63,8 @@ jobs:
       - uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
   dependency-review:
     name: Dependency review when supported
-    if: github.event_name == 'pull_request' && (!github.event.repository.private || vars.ENABLE_DEPENDENCY_REVIEW == 'true')
+    # The dependency graph must be enabled even in public repositories.
+    if: github.event_name == 'pull_request' && vars.ENABLE_DEPENDENCY_REVIEW == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:

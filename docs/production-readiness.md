@@ -346,10 +346,11 @@ as evidence of compilation or linting.
 
 ## Remaining limitations and unexecuted checks
 
-- No push, GitHub Actions run, CodeQL execution, dependency-review run, image push,
-  release creation, remote setting change, or actual remote Tifo provisioning was
-  performed. Hosted execution, GHCR permissions, and published provenance still need
-  verification after the owner authorizes a push and trusted release test.
+- The owner later authorized pushing the branch and running hosted PR checks.
+  GitHub Dependency Review received HTTP 403 with the default repository settings.
+  The workflow now requires explicit opt-in after the dependency graph is enabled.
+  GHCR permissions, published provenance, and remote Tifo provisioning still need
+  verification.
 - Local runtime and containers were tested on Linux/amd64. Native macOS and other
   architectures were not executed. The selected base manifests support multiple
   Linux architectures, but manifest availability is not a runtime test.

@@ -53,8 +53,8 @@ from an older template commit.
 ## Generated private repositories
 
 The core template checks run without paid services or external credentials. CodeQL
-and dependency review default to public repositories; private owners must enable the
-appropriate GitHub feature before opting in with repository variables. Actions execution
+defaults to public repositories. Dependency review is opt-in for all repository types
+and requires the dependency graph. Private owners must also enable GitHub Code Security. Actions execution
 and package publishing still depend on the owner's GitHub policies and normal quotas.
 
 GHCR publishing uses the generated repository's `GITHUB_TOKEN`. Existing package

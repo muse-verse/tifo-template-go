@@ -215,11 +215,11 @@ filesystem configuration and container vulnerabilities, and zizmor checks Action
 security offline. Trivy secret scanning is disabled to avoid duplicating Gitleaks.
 Secret history scanning and organization-wide policies remain repository-owner choices.
 
-CodeQL and dependency review run automatically for public repositories. Private
-repositories skip these paid-plan-dependent features by default; set repository
-variables `ENABLE_CODEQL=true` and `ENABLE_DEPENDENCY_REVIEW=true` only after enabling
-the required GitHub features. CodeQL skips fork PRs that cannot receive write permission;
-the ordinary read-only scanners still run. No third-party service key is required.
+CodeQL runs automatically for public repositories. Private repositories can opt in by
+setting `ENABLE_CODEQL=true` after enabling GitHub Code Security. CodeQL skips fork PRs.
+Dependency review requires the GitHub dependency graph. Enable it and set
+`ENABLE_DEPENDENCY_REVIEW=true` to run the check. Private repositories also require
+GitHub Code Security. The standard read-only scans run independently of these options.
 
 Actions use full commit SHAs, minimal job permissions, timeouts, concurrency limits,
 and checkouts without persisted credentials. Caches are not shared between PR and
