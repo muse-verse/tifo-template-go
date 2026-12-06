@@ -2,64 +2,44 @@
 // SPDX-License-Identifier: MIT-0
 
 // Command service is the golden-path HTTP service that tifo init generates.
-// It serves /healthz for liveness and readiness probes and shuts down
-// gracefully on SIGINT or SIGTERM.
+// It serves /healthz and /readyz and shuts down on SIGINT or SIGTERM.
 package main
 
 import (
 	"context"
-	"errors"
+	"fmt"
+	"io"
 	"log/slog"
-	"net/http"
 	"os"
 	"os/signal"
 	"syscall"
-	"time"
 )
 
+// version is set by make build or the container build.
+var version = "dev"
+
 func main() {
-	logger := slog.New(slog.NewJSONHandler(os.Stdout, nil))
-	addr := ":" + envOr("PORT", "8080")
-	srv := &http.Server{
-		Addr:              addr,
-		Handler:           newMux(),
-		ReadHeaderTimeout: 5 * time.Second,
-	}
-
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
-	defer stop()
-
-	go func() {
-		logger.Info("listening", "addr", addr)
-		if err := srv.ListenAndServe(); err != nil && !errors.Is(err, http.ErrServerClosed) {
-			logger.Error("server failed", "err", err)
-			os.Exit(1)
-		}
-	}()
-
-	<-ctx.Done()
-	shutdownCtx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
-	defer cancel()
-	if err := srv.Shutdown(shutdownCtx); err != nil {
-		logger.Error("shutdown failed", "err", err)
-		os.Exit(1)
-	}
-	logger.Info("stopped")
+	code := run(ctx, os.Getenv, os.Stdout, os.Stderr)
+	stop()
+	os.Exit(code)
 }
 
-// newMux holds the routes, so tests can exercise them without a listener.
-func newMux() *http.ServeMux {
-	mux := http.NewServeMux()
-	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, _ *http.Request) {
-		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
-		_, _ = w.Write([]byte("ok\n"))
-	})
-	return mux
-}
-
-func envOr(key, fallback string) string {
-	if v := os.Getenv(key); v != "" {
-		return v
+func run(ctx context.Context, getenv func(string) string, stdout, stderr io.Writer) int {
+	cfg, err := loadConfig(getenv)
+	if err != nil {
+		_, _ = fmt.Fprintf(stderr, "configuration error: %s\n", err)
+		return 1
 	}
-	return fallback
+	opts := &slog.HandlerOptions{Level: cfg.LogLevel}
+	var handler slog.Handler = slog.NewJSONHandler(stdout, opts)
+	if cfg.LogFormat == "text" {
+		handler = slog.NewTextHandler(stdout, opts)
+	}
+	logger := slog.New(handler).With("service.name", cfg.ServiceName, "service.version", version)
+	if err := newApplication(cfg, logger).run(ctx); err != nil {
+		logger.ErrorContext(ctx, "service failed", "error", err)
+		return 1
+	}
+	return 0
 }

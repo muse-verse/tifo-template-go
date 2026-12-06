@@ -1,7 +1,30 @@
 # SPDX-FileCopyrightText: 2026 Kaio Cunha
 # SPDX-License-Identifier: MIT-0
-
 .git
+.github
+.claude
+.codex
 .tifo
-/service
-/bin
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+build
+bin
+service
+.cache
+coverage*
+*.test
+*.prof
+*.tmp
+*.swp
+.DS_Store
+docs
+tools
+scripts
+README.md
+SECURITY.md
+Makefile
+.editorconfig
+.golangci.yaml

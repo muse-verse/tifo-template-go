@@ -1,10 +1,27 @@
 # SPDX-FileCopyrightText: 2026 Kaio Cunha
 # SPDX-License-Identifier: MIT-0
 
-# tifo keeps its local state here; it lives on the tifo/state branch.
+# Tifo state is synced only to the tifo/state branch.
 .tifo/
+.claude/worktrees/
 
-# Build output
-/service
+# Local configuration and credentials; keep the documented example.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+
+# Reproducible development outputs.
+/build/
 /bin/
+/service
+/.cache/
 coverage.out
+coverage.html
+*.test
+*.prof
+*.tmp
+*.swp
+.DS_Store
