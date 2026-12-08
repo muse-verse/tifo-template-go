@@ -5,7 +5,7 @@ SPDX-License-Identifier: MIT-0
 
 # Tifo Go service template
 
-A small, standard-library HTTP service created by `tifo init`. It supplies engineering
+A small, standard-library HTTP service created by `tifo app init`. It supplies engineering
 defaults, not an application architecture: validated environment configuration,
 bounded HTTP requests, structured logs, health checks, graceful shutdown, pinned
 development tools, CI, security scans, and a container release pipeline.
