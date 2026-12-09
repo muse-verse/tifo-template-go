@@ -99,7 +99,7 @@ critical** Debian and Go-binary findings; lower severities are not asserted clea
 The SPDX 2.3 SBOM contains 11 package records.
 
 The documented development interface was exercised in a local generated-repository
-simulation, not through a new GitHub repository or an actual `tifo init` remote write:
+simulation, not through a new GitHub repository or an actual `tifo app init` remote write:
 
 - Export the complete template snapshot, initialize its Git repository, and rename
   its application module to `example.com/generated-service`.

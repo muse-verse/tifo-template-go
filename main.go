@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Kaio Cunha
 // SPDX-License-Identifier: MIT-0
 
-// Command service is the golden-path HTTP service that tifo init generates.
+// Command service is the golden-path HTTP service that tifo app init generates.
 // It serves /healthz and /readyz and shuts down on SIGINT or SIGTERM.
 package main
 
